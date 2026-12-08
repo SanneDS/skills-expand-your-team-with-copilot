@@ -1,11 +1,13 @@
 # Mergington High School Activities
 
-A super simple website application that allows students to view and sign up for extracurricular activities.
+A super simple website where students can browse extracurricular activities and teachers can sign in to manage student registrations.
 
 ## Features
 
-- View all available extracurricular activities
-- Sign up for activities
+- Browse activities, schedules, participant lists, and available spaces
+- Search activities and filter by category, difficulty, day, or time
+- Switch between light and dark themes
+- Teachers can sign in to register or unregister students
 
 Activities may include an optional `difficulty` field with the value `Beginner`,
 `Intermediate`, or `Advanced`. Leave it out for activities open to all levels.
