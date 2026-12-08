@@ -12,6 +12,23 @@ Activities may include an optional `difficulty` field with the value `Beginner`,
 The difficulty filter's **All** option shows only activities without a specified
 level; **Any Difficulty** shows activities regardless of level.
 
+## Request a change or report a problem
+
+Teachers do not need to edit the program. Open the repository's
+[Issues page](https://github.com/SanneDS/skills-expand-your-team-with-copilot/issues),
+select **New issue**, and choose the form that fits:
+
+- **Add a school activity** for a new club, class, or team.
+- **Change or cancel a school activity** to update an existing listing.
+- **Report a website problem** when something does not work as expected.
+- **Suggest a website improvement** for an easier workflow or clearer appearance.
+
+Fill in the required questions, including what the finished change should do.
+The examples help you provide enough detail for someone working with Copilot
+to get started without guessing. Submit the issue when you are ready.
+Issues are public: do not include passwords, student names, email addresses,
+or screenshots containing private information.
+
 ## Development Guide
 
 For detailed setup and development instructions, please refer to our [Development Guide](../docs/how-to-develop.md).

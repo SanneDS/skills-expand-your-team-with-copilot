@@ -1,0 +1,68 @@
+name: Report a website problem
+description: Tell us about trouble signing in, finding activities, or managing registrations.
+title: "[Website problem]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe what happened in your own words. You do not need to diagnose the problem.
+        Issues are public: do not include passwords, student names, email addresses, or other private information.
+        Use made-up details and hide private information in screenshots and error messages.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Teacher sign-in
+        - Activity listings, search, or filters
+        - Registering or removing a student
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong, and who is affected?
+      description: Include the activity name, if relevant, and whether the problem happens every time or only sometimes.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see the problem
+      description: Start with the page you opened. Include whether you were signed in as a teacher, buttons clicked, and search terms or filters used.
+      placeholder: |
+        1. Open the activities page without signing in.
+        2. Choose Monday in the day filter.
+        3. Search for Chess Club.
+    validations:
+      required: true
+  - type: textarea
+    id: actual-result
+    attributes:
+      label: What actually happened?
+      description: Copy any error message after removing private details. You may attach a screenshot with private information hidden.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: What should happen instead?
+      description: Describe the correct result when we repeat your steps. This is how we will check that the problem is fixed.
+      placeholder: "Example: Chess Club should appear when Monday is selected because it meets on Mondays."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "Example: School laptop, Windows, Chrome; or iPhone, Safari."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Helpful clues, limits, or related information
+      description: Mention a workaround, when this last worked, any deadline, related issues, and anything that must keep working. You can suggest a fix, but "Not sure" is fine.
+    validations:
+      required: true

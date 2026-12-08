@@ -1,0 +1,56 @@
+name: Suggest a website improvement
+description: Request an easier workflow, clearer wording, or a change to the website's appearance.
+title: "[Improvement]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what would make the activities website easier for students or teachers. No programming knowledge is needed.
+        Issues are public: do not include passwords, student names, email addresses, or other private information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is difficult or missing today?
+      description: Explain who is affected, what they are trying to do, and why the current website does not meet that need.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where should the improvement appear?
+      description: Name the page or part of the website, such as the activity list, filters, sign-in box, or registration window.
+    validations:
+      required: true
+  - type: textarea
+    id: requested-change
+    attributes:
+      label: What would you like to happen?
+      description: Describe the change from the student's or teacher's point of view. Include exact wording for text changes or describe the desired appearance.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: How will we know this is done correctly?
+      description: List specific results we can check. For a new interaction, include what happens when it succeeds and when it cannot be completed.
+      placeholder: |
+        - Students can clear all selected filters with one button.
+        - The button is labelled "Clear filters".
+        - Clearing filters shows all activities and empties the search box.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestions
+    attributes:
+      label: Examples or ideas to help us get started
+      description: Suggest a solution, describe a similar feature, or attach a sketch with no private information. Write "Not sure" if you want us to choose an approach.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Limits, timing, and related information
+      description: Tell us what must stay unchanged, whether this is for students or signed-in teachers, any deadline, and related issues. Write "None" if there are no extra details.
+      placeholder: "Example: Keep teacher sign-in required for registration. It should work on phones and school laptops."
+    validations:
+      required: true
