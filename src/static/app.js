@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Search and filter elements
   const searchInput = document.getElementById("activity-search");
   const searchButton = document.getElementById("search-button");
+  const activityGrouping = document.getElementById("activity-grouping");
   const categoryFilters = document.querySelectorAll(".category-filter");
   const difficultyFilters = document.querySelectorAll(".difficulty-filter");
   const dayFilters = document.querySelectorAll(".day-filter");
@@ -502,14 +503,35 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Display filtered activities
-    Object.entries(filteredActivities).forEach(([name, details]) => {
-      renderActivityCard(name, details);
-    });
+    if (activityGrouping.value === "category") {
+      Object.entries(activityTypes).forEach(([type, typeInfo]) => {
+        const groupActivities = Object.entries(filteredActivities).filter(
+          ([name, details]) => getActivityType(name, details.description) === type
+        );
+        if (groupActivities.length === 0) return;
+
+        const group = document.createElement("div");
+        group.className = "activity-group";
+        const heading = document.createElement("h3");
+        heading.textContent = typeInfo.label;
+        group.appendChild(heading);
+        const cards = document.createElement("div");
+        cards.className = "activity-group-cards";
+        group.appendChild(cards);
+        activitiesList.appendChild(group);
+        groupActivities.forEach(([name, details]) => {
+          renderActivityCard(name, details, cards);
+        });
+      });
+    } else {
+      Object.entries(filteredActivities).forEach(([name, details]) => {
+        renderActivityCard(name, details, activitiesList);
+      });
+    }
   }
 
   // Function to render a single activity card
-  function renderActivityCard(name, details) {
+  function renderActivityCard(name, details, container) {
     const activityCard = document.createElement("div");
     activityCard.className = "activity-card";
 
@@ -628,10 +650,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    activitiesList.appendChild(activityCard);
+    container.appendChild(activityCard);
   }
 
   // Event listeners for search and filter
+  activityGrouping.addEventListener("change", displayFilteredActivities);
+
   searchInput.addEventListener("input", (event) => {
     searchQuery = event.target.value;
     displayFilteredActivities();
