@@ -1,0 +1,68 @@
+name: Change or cancel a school activity
+description: Correct activity details or explain how a cancelled activity should be handled.
+title: "[Activity change]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to change an existing activity, not to share individual student registration details.
+        Issues are public: do not include passwords, student names, email addresses, or other private information.
+  - type: input
+    id: activity-name
+    attributes:
+      label: Current activity name
+      description: Copy the activity name exactly as it appears on the website.
+    validations:
+      required: true
+  - type: dropdown
+    id: change-type
+    attributes:
+      label: What needs to change?
+      options:
+        - Correct or update activity details
+        - Cancel an activity
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or changing, and why?
+      description: Explain the current situation and how it affects students or teachers.
+    validations:
+      required: true
+  - type: textarea
+    id: requested-change
+    attributes:
+      label: Exact changes you want
+      description: |
+        For each detail, give the current value and its replacement. For meeting times, include days, start and end times, AM or PM, and time zone.
+        For cancellation, say whether the activity should disappear or remain visible as cancelled, and whether new registrations should stop.
+      placeholder: "Example: Change Chess Club capacity from 12 to 16. Keep its description and schedule unchanged."
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: When should this happen, and what must be protected?
+      description: Include an effective date (or "As soon as approved") and how existing registrations should be handled. Do not list students. Mention anything that must not change.
+      placeholder: "Example: Start next term on January 11, 2027. Keep existing registrations and all other activities unchanged."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: How will we know this is done correctly?
+      description: List what you will check on the activity listing, filters, and registration behavior after the change.
+      placeholder: |
+        - Chess Club shows a maximum of 16 students.
+        - Existing registrations remain.
+        - Teachers can register students up to the new limit.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Helpful examples or related information
+      description: Suggest a similar activity to copy, a possible solution, or related issues. Write "Not sure" if you have no suggestions.
+    validations:
+      required: true

@@ -1,0 +1,76 @@
+name: Add a school activity
+description: Request a new club, class, team, or other extracurricular activity.
+title: "[New activity]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what students should see on the activities website. You do not need to know how to change the program.
+        Issues are public: do not include passwords, student names, email addresses, or other private information.
+  - type: input
+    id: activity-name
+    attributes:
+      label: Activity name
+      placeholder: "Example: Photography Club"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why is this activity needed?
+      description: Explain what is missing and who the activity is for.
+      placeholder: "Example: Students want a beginner photography club, but it is not listed."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description to show students
+      description: Write the exact description you want on the website. Include any joining requirements.
+    validations:
+      required: true
+  - type: textarea
+    id: schedule
+    attributes:
+      label: Meeting days and times
+      description: Include every meeting day, start and end times with AM or PM, and the time zone.
+      placeholder: "Example: Tuesdays and Thursdays, 3:30 PM to 4:30 PM, school local time (Florida)."
+    validations:
+      required: true
+  - type: input
+    id: capacity
+    attributes:
+      label: Maximum number of students
+      description: Enter a positive whole number.
+      placeholder: "Example: 20"
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Experience level
+      options:
+        - Open to all levels
+        - Beginner
+        - Intermediate
+        - Advanced
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: How will we know this is done correctly?
+      description: List the results you will check, including how students find the activity and how teacher registration should work.
+      placeholder: |
+        - The activity appears with the description, schedule, and capacity above.
+        - It appears under the matching day, time, and difficulty filters.
+        - A signed-in teacher can register a student while spaces remain.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Timing, limits, and helpful examples
+      description: Include the launch date, anything that must stay unchanged, related issues, and a similar activity we can use as a guide. Write "None" if there are no extra details.
+    validations:
+      required: true
