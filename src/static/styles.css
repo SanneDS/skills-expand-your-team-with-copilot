@@ -136,6 +136,94 @@ section h3 {
 
 .activities-content {
   flex: 1;
+  min-width: 0;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 2px;
+}
+
+.view-toggle button {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background-color: white;
+  color: var(--primary);
+}
+
+#activities-list.calendar-view {
+  display: block;
+}
+
+.calendar {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 55px repeat(7, minmax(110px, 1fr));
+  min-width: 825px;
+}
+
+.calendar-heading {
+  text-align: center;
+  font-weight: bold;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.calendar-time {
+  padding: 2px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.calendar-day {
+  position: relative;
+  border-right: 1px solid var(--border);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 63px, var(--border-light) 63px, var(--border-light) 64px);
+}
+
+.calendar-event {
+  position: absolute;
+  overflow: hidden;
+  padding: 1px 3px;
+  border: 1px solid var(--surface);
+  border-radius: 3px;
+  text-align: left;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.calendar-event:hover,
+.calendar-event:focus-visible {
+  background-color: var(--primary-light);
+  z-index: 1;
+}
+
+.calendar-event-no-end {
+  border: 2px dashed var(--secondary-light);
+}
+
+.calendar-note {
+  color: var(--text-secondary);
+  margin: 8px 0;
+}
+
+.calendar-unscheduled {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+#activity-details {
+  margin-top: 15px;
 }
 
 /* Desktop layout */
@@ -645,10 +733,11 @@ footer {
   gap: 8px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1000px) {
   #user-controls {
     position: static;
-    align-self: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
     margin: 10px 15px 0;
   }
 }
