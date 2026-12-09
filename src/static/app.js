@@ -750,7 +750,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const enrollment = `${event.details.participants.length}/${event.details.max_participants} enrolled`;
             const endNote = event.noEnd ? "\nEnd time not specified" : "";
             button.textContent = `${event.name} · ${enrollment}`;
-            button.title = `${event.name}\n${event.details.description}\n${formatSchedule(event.details)}\n${enrollment}${endNote}\nSelect for details`;
+            button.title = `${event.name}\n${event.details.description}\n${formatSchedule(event.details)}\n${enrollment}\nCurrent participants: ${event.details.participants.join(", ") || "None"}${endNote}\nSelect for details`;
             button.setAttribute("aria-label", button.title.replace(/\n/g, ". "));
             button.addEventListener("click", () => {
               activityDetails.innerHTML = "";
