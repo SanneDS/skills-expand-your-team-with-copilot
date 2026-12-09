@@ -24,6 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
+  const activityDetails = document.getElementById("activity-details");
+  const cardViewButton = document.getElementById("card-view-button");
+  const calendarViewButton = document.getElementById("calendar-view-button");
   const messageDiv = document.getElementById("message");
   const registrationModal = document.getElementById("registration-modal");
   const modalActivityName = document.getElementById("modal-activity-name");
@@ -66,6 +69,18 @@ document.addEventListener("DOMContentLoaded", () => {
   let searchQuery = "";
   let currentDay = "";
   let currentTimeRange = "";
+  let currentView = "cards";
+
+  function setView(view) {
+    currentView = view;
+    cardViewButton.setAttribute("aria-pressed", String(view === "cards"));
+    calendarViewButton.setAttribute("aria-pressed", String(view === "calendar"));
+    activityGrouping.parentElement.classList.toggle("hidden", view === "calendar");
+    displayFilteredActivities();
+  }
+
+  cardViewButton.addEventListener("click", () => setView("cards"));
+  calendarViewButton.addEventListener("click", () => setView("calendar"));
 
   // Authentication state
   let currentUser = null;
@@ -283,6 +298,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Show loading skeletons
   function showLoadingSkeletons() {
     activitiesList.innerHTML = "";
+    activitiesList.classList.remove("calendar-view");
+    activityDetails.classList.add("hidden");
 
     // Create more skeleton cards to fill the screen since they're smaller now
     for (let i = 0; i < 9; i++) {
@@ -307,7 +324,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Format schedule for display - handles both old and new format
   function formatSchedule(details) {
     // If schedule_details is available, use the structured data
-    if (details.schedule_details) {
+    if (
+      details.schedule_details &&
+      Array.isArray(details.schedule_details.days) &&
+      /^([01]\d|2[0-3]):[0-5]\d$/.test(details.schedule_details.start_time) &&
+      (!details.schedule_details.end_time ||
+        /^([01]\d|2[0-3]):[0-5]\d$/.test(details.schedule_details.end_time))
+    ) {
       const days = details.schedule_details.days.join(", ");
 
       // Convert 24h time format to 12h AM/PM format for display
@@ -329,7 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Fallback to the string format if schedule_details isn't available
-    return details.schedule;
+    return details.schedule || "Schedule not available";
   }
 
   // Function to determine activity type (this would ideally come from backend)
@@ -441,6 +464,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function displayFilteredActivities() {
     // Clear the activities list
     activitiesList.innerHTML = "";
+    activitiesList.classList.toggle("calendar-view", currentView === "calendar");
+    activityDetails.innerHTML = "";
+    activityDetails.classList.add("hidden");
 
     // Apply client-side filtering - this handles category filter and search, plus weekend filter
     let filteredActivities = {};
@@ -463,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       // Apply weekend filter if selected
-      if (currentTimeRange === "weekend" && details.schedule_details) {
+      if (currentTimeRange === "weekend" && Array.isArray(details.schedule_details?.days)) {
         const activityDays = details.schedule_details.days;
         const isWeekendActivity = activityDays.some((day) =>
           timeRanges.weekend.days.includes(day)
@@ -503,6 +529,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (currentView === "calendar") {
+      renderCalendar(filteredActivities);
+      return;
+    }
+
     if (activityGrouping.value === "category") {
       Object.entries(activityTypes).forEach(([type, typeInfo]) => {
         const groupActivities = Object.entries(filteredActivities).filter(
@@ -531,7 +562,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Function to render a single activity card
-  function renderActivityCard(name, details, container) {
+  function renderActivityCard(name, details, container = activitiesList) {
     const activityCard = document.createElement("div");
     activityCard.className = "activity-card";
 
@@ -651,6 +682,141 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     container.appendChild(activityCard);
+  }
+
+  function renderCalendar(activities) {
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const minutes = (time) => {
+      if (typeof time !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return null;
+      const [hours, mins] = time.split(":").map(Number);
+      return hours * 60 + mins;
+    };
+    const events = [];
+    const unscheduled = [];
+
+    Object.entries(activities).forEach(([name, details]) => {
+      const schedule = details.schedule_details;
+      const start = minutes(schedule && schedule.start_time);
+      const end = minutes(schedule && schedule.end_time);
+      const activityDays = Array.isArray(schedule && schedule.days)
+        ? schedule.days.filter((day) => days.includes(day))
+        : [];
+      if (start === null || !activityDays.length ||
+          (schedule.end_time && (end === null || end <= start))) {
+        unscheduled.push([name, details]);
+        return;
+      }
+
+      activityDays.forEach((day) => {
+        if (currentDay && day !== currentDay) return;
+        if (currentTimeRange === "weekend" && !timeRanges.weekend.days.includes(day)) return;
+        events.push({ name, details, day, start, end: end === null ? Math.min(start + 15, 1440) : end, noEnd: end === null });
+      });
+    });
+
+    if (events.length) {
+      const firstHour = Math.floor(Math.min(...events.map((event) => event.start)) / 60);
+      const lastHour = Math.ceil(Math.max(...events.map((event) => event.end)) / 60);
+      const hourHeight = 64;
+      const calendar = document.createElement("div");
+      calendar.className = "calendar";
+      calendar.setAttribute("aria-label", "Weekly activity calendar");
+      const grid = document.createElement("div");
+      grid.className = "calendar-grid";
+      const corner = document.createElement("div");
+      corner.className = "calendar-heading";
+      corner.textContent = "Time";
+      grid.appendChild(corner);
+      days.forEach((day) => {
+        const heading = document.createElement("div");
+        heading.className = "calendar-heading";
+        heading.textContent = day;
+        grid.appendChild(heading);
+      });
+
+      const times = document.createElement("div");
+      times.className = "calendar-times";
+      times.style.height = `${(lastHour - firstHour) * hourHeight}px`;
+      for (let hour = firstHour; hour < lastHour; hour++) {
+        const label = document.createElement("div");
+        label.className = "calendar-time";
+        label.style.height = `${hourHeight}px`;
+        label.textContent = `${hour % 12 || 12} ${hour < 12 ? "AM" : "PM"}`;
+        times.appendChild(label);
+      }
+      grid.appendChild(times);
+
+      days.forEach((day) => {
+        const column = document.createElement("div");
+        column.className = "calendar-day";
+        column.style.height = `${(lastHour - firstHour) * hourHeight}px`;
+        const dayEvents = events.filter((event) => event.day === day)
+          .sort((a, b) => a.start - b.start || a.end - b.end);
+        let group = [];
+        let groupEnd = 0;
+        const renderGroup = () => {
+          const laneEnds = [];
+          group.forEach((event) => {
+            let lane = laneEnds.findIndex((end) => end <= event.start);
+            if (lane === -1) lane = laneEnds.length;
+            laneEnds[lane] = event.end;
+            event.lane = lane;
+          });
+          group.forEach((event) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = event.noEnd ? "calendar-event calendar-event-no-end" : "calendar-event";
+            button.style.top = `${(event.start - firstHour * 60) * hourHeight / 60}px`;
+            button.style.height = `${(event.end - event.start) * hourHeight / 60}px`;
+            button.style.left = `${event.lane * 100 / laneEnds.length}%`;
+            button.style.width = `${100 / laneEnds.length}%`;
+            const enrollment = `${event.details.participants.length}/${event.details.max_participants} enrolled`;
+            const endNote = event.noEnd ? "\nEnd time not specified" : "";
+            button.textContent = `${event.name} · ${enrollment}`;
+            button.title = `${event.name}\n${event.details.description}\n${formatSchedule(event.details)}\n${enrollment}\nCurrent participants: ${event.details.participants.join(", ") || "None"}${endNote}\nSelect for details`;
+            button.setAttribute("aria-label", button.title.replace(/\n/g, ". "));
+            button.addEventListener("click", () => {
+              activityDetails.innerHTML = "";
+              activityDetails.classList.remove("hidden");
+              renderActivityCard(event.name, event.details, activityDetails);
+              activityDetails.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+            column.appendChild(button);
+          });
+        };
+        dayEvents.forEach((event) => {
+          if (group.length && event.start >= groupEnd) {
+            renderGroup();
+            group = [];
+          }
+          group.push(event);
+          groupEnd = Math.max(group.length === 1 ? 0 : groupEnd, event.end);
+        });
+        if (group.length) renderGroup();
+        grid.appendChild(column);
+      });
+      calendar.appendChild(grid);
+      activitiesList.appendChild(calendar);
+
+      const note = document.createElement("p");
+      note.className = "calendar-note";
+      note.textContent = "Select an activity for full details and registration. Dashed markers represent up to 15 minutes only for display; their end time is not specified.";
+      activitiesList.appendChild(note);
+    }
+
+    if (unscheduled.length) {
+      const heading = document.createElement("h3");
+      heading.textContent = "Activities without a complete calendar schedule";
+      activitiesList.appendChild(heading);
+      const list = document.createElement("div");
+      list.className = "calendar-unscheduled";
+      activitiesList.appendChild(list);
+      unscheduled.forEach(([name, details]) => renderActivityCard(name, details, list));
+    }
+
+    if (!events.length && !unscheduled.length) {
+      activitiesList.innerHTML = '<div class="no-results"><h4>No activities found</h4><p>Try adjusting your search or filter criteria</p></div>';
+    }
   }
 
   // Event listeners for search and filter

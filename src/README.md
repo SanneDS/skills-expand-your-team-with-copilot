@@ -6,9 +6,15 @@ A super simple website where students can browse extracurricular activities and 
 
 - Browse activities, schedules, participant lists, and available spaces
 - Search activities and filter by category, difficulty, day, or time
-- Group the filtered activities by category
+- Group the filtered activity cards by category
 - Switch between light and dark themes
 - Teachers can sign in to register or unregister students
+
+Use the **Cards** and **Calendar** buttons at the top of the page to switch
+views. The calendar shows a typical Sunday–Saturday week; select an activity
+to see its details and registration options. Activities without a specified
+end time have a dashed marker, and activities without a usable calendar
+schedule appear below the grid. The same filters apply to both views.
 
 Activities may include an optional `difficulty` field with the value `Beginner`,
 `Intermediate`, or `Advanced`. Leave it out for activities open to all levels.

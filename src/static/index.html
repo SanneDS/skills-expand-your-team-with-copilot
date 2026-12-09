@@ -7,10 +7,28 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <svg class="branch-background" aria-hidden="true" focusable="false" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <g>
+        <path d="M70 0 V240 C70 320 220 300 220 380 V800" />
+        <path d="M220 190 C220 270 360 250 360 330 V800" />
+        <path d="M980 0 V260 C980 340 830 320 830 400 V800" />
+        <path d="M830 180 C830 260 700 240 700 320 V800" />
+        <circle cx="70" cy="170" r="8" />
+        <circle cx="220" cy="430" r="8" />
+        <circle cx="360" cy="560" r="8" />
+        <circle cx="980" cy="190" r="8" />
+        <circle cx="830" cy="450" r="8" />
+        <circle cx="700" cy="600" r="8" />
+      </g>
+    </svg>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
+        <div class="view-toggle" role="group" aria-label="Activity view">
+          <button id="card-view-button" type="button" aria-pressed="true">Cards</button>
+          <button id="calendar-view-button" type="button" aria-pressed="false">Calendar</button>
+        </div>
         <button id="theme-toggle" class="icon-button" type="button" aria-pressed="false">
           Dark mode
         </button>
@@ -137,6 +155,7 @@
               <!-- Activities will be loaded here -->
               <p>Loading activities...</p>
             </div>
+            <div id="activity-details" class="hidden"></div>
             <div id="message" class="hidden message"></div>
           </div>
         </div>
@@ -144,6 +163,18 @@
     </main>
 
     <footer>
+      <p>Explore GitHub’s Octodex</p>
+      <div class="octodex-links">
+        <a href="https://octodex.github.com/class-act/">
+          <img src="https://octodex.github.com/images/class-act.png" alt="Class Act on GitHub Octodex" width="72" height="72" loading="lazy" />
+        </a>
+        <a href="https://octodex.github.com/labtocat/">
+          <img src="https://octodex.github.com/images/labtocat.png" alt="Labtocat on GitHub Octodex" width="72" height="72" loading="lazy" />
+        </a>
+        <a href="https://octodex.github.com/yaktocat/">
+          <img src="https://octodex.github.com/images/yaktocat.png" alt="Yaktocat on GitHub Octodex" width="72" height="72" loading="lazy" />
+        </a>
+      </div>
       <p>&copy; 2023 Mergington High School</p>
     </footer>
 
