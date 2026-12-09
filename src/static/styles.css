@@ -1,19 +1,19 @@
 /* Color palette */
 :root {
   /* Primary colors */
-  --primary: #1a237e;
-  --primary-light: #534bae;
-  --primary-dark: #000051;
+  --primary: #3f6212;
+  --primary-light: #4d7c0f;
+  --primary-dark: #365314;
   --primary-text: #ffffff;
 
   /* Secondary colors */
-  --secondary: #ff6f00;
-  --secondary-light: #ffa040;
-  --secondary-dark: #c43e00;
-  --secondary-text: #ffffff;
+  --secondary: #84cc16;
+  --secondary-light: #a3e635;
+  --secondary-dark: #65a30d;
+  --secondary-text: #1a2e05;
 
   /* Neutral colors */
-  --background: #f5f5f5;
+  --background: #ffffff;
   --surface: #ffffff;
   --text-primary: #333333;
   --text-secondary: #666666;
@@ -42,7 +42,7 @@
   --border: #484c5a;
   --border-light: #373b48;
   --border-focus: #777d90;
-  --heading: #b6baff;
+  --heading: #a3e635;
 }
 
 * {
@@ -300,8 +300,8 @@ section h3 {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: #e8eaf6;
-  color: #3949ab;
+  background: #ecfccb;
+  color: #3f6212;
   font-size: 0.65rem;
   font-weight: bold;
   padding: 2px 6px;
@@ -381,7 +381,7 @@ section h3 {
   width: 100%;
   font-weight: bold;
   border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(255, 111, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(132, 204, 22, 0.2);
   transition: all 0.3s ease;
   display: flex;
   justify-content: center;
@@ -604,7 +604,7 @@ footer {
 .search-box input:focus {
   outline: none;
   border-color: var(--primary-light);
-  box-shadow: 0 0 0 2px rgba(83, 75, 174, 0.1);
+  box-shadow: 0 0 0 2px rgba(77, 124, 15, 0.1);
 }
 
 .search-box button {
