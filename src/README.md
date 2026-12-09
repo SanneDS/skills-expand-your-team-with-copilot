@@ -6,6 +6,7 @@ A super simple website where students can browse extracurricular activities and 
 
 - Browse activities, schedules, participant lists, and available spaces
 - Search activities and filter by category, difficulty, day, or time
+- Group the filtered activity cards by category
 - Switch between light and dark themes
 - Teachers can sign in to register or unregister students
 
