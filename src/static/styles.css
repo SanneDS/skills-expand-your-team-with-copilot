@@ -1,19 +1,19 @@
 /* Color palette */
 :root {
   /* Primary colors */
-  --primary: #376500;
-  --primary-light: #4a760d;
-  --primary-dark: #294d00;
-  --primary-text: #1b3000;
+  --primary: #1a2e05;
+  --primary-light: #4d7c0f;
+  --primary-dark: #365314;
+  --primary-text: #ffffff;
 
   /* Secondary colors */
-  --secondary: #c4f36b;
-  --secondary-light: #dcff9a;
-  --secondary-dark: #a9dd48;
-  --secondary-text: #1b3000;
+  --secondary: #84cc16;
+  --secondary-light: #a3e635;
+  --secondary-dark: #65a30d;
+  --secondary-text: #1a2e05;
 
   /* Neutral colors */
-  --background: #f7fbed;
+  --background: #ffffff;
   --surface: #ffffff;
   --text-primary: #333333;
   --text-secondary: #666666;
@@ -42,7 +42,7 @@
   --border: #484c5a;
   --border-light: #373b48;
   --border-focus: #777d90;
-  --heading: #c4f36b;
+  --heading: #a3e635;
 }
 
 * {
@@ -104,7 +104,7 @@ header {
   padding: 12px 0;
   margin-bottom: 15px;
   background-color: var(--secondary);
-  color: var(--primary-text);
+  color: var(--secondary-text);
   border-radius: 5px;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
   position: relative;
@@ -182,6 +182,7 @@ section h3 {
 
 .view-toggle button {
   background-color: rgba(255, 255, 255, 0.2);
+  color: var(--secondary-text);
 }
 
 .view-toggle button[aria-pressed="true"] {
@@ -351,8 +352,8 @@ section h3 {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: #ecf8d7;
-  color: #376500;
+  background: #ecfccb;
+  color: #3f6212;
   font-size: 0.65rem;
   font-weight: bold;
   padding: 2px 6px;
@@ -432,7 +433,7 @@ section h3 {
   width: 100%;
   font-weight: bold;
   border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(55, 101, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(132, 204, 22, 0.2);
   transition: all 0.3s ease;
   display: flex;
   justify-content: center;
@@ -667,7 +668,7 @@ footer {
 .search-box input:focus {
   outline: none;
   border-color: var(--primary-light);
-  box-shadow: 0 0 0 2px rgba(55, 101, 0, 0.2);
+  box-shadow: 0 0 0 2px rgba(77, 124, 15, 0.1);
 }
 
 .search-box button {
